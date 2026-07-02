@@ -2,11 +2,7 @@
 
 An interactive web app for exploring the Hagan–Kumar–Lesniewski–Woodward (2002) SABR stochastic volatility model, built with Python and Plotly Dash.
 
----
 
-**Acknowledgement**
-
-This project was developed under the instruction of **Dr. Romesh Saigal** at the University of Michigan. His guidance on interest-rate derivatives and numerical methods shaped the direction of this work.
 
 ---
 

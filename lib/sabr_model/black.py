@@ -101,7 +101,6 @@ def shifted_lognormal_to_normal(k, f, s, t, v_sln):
     n = 1e2  # Plays an important role in the optimizer convergence.
     target_premium = n * shifted_lognormal_call(k, f, s, t, v_sln, 0.0)
     # v_n_0 = v_sln * (f + s)
-    # 提供初始猜测，使用Hagan的公式将SLN转换为N作为初始猜测
     v_n_0 = hagan_lognormal_to_normal(k, f, s, t, v_sln)
 
     def premium_square_error(v_n):

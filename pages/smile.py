@@ -95,13 +95,11 @@ def update_smile(f_pct, t, atm_bps, beta, rho, vov):
         beta=beta, rho=rho, volvol=vov,
     )
 
-    # Strike grid: ATM ± 250 bps, avoid non-positive strikes
-    bps     = np.arange(-250, 251, 5)
-    strikes = f + bps * 1e-4
-    mask    = strikes > 1e-4
-    strikes, bps = strikes[mask], bps[mask]
+    # Strike grid: symmetric in log-moneyness space
+    log_m   = np.linspace(-0.30, 0.30, 200)
+    strikes = f * np.exp(log_m)
 
-    ln_vols = np.array([model.lognormal_vol(k) * 100  for k in strikes])
+    ln_vols = np.array([model.lognormal_vol(k) * 100   for k in strikes])
     n_vols  = np.array([model.normal_vol(k)    * 10000 for k in strikes])
 
     atm_ln = model.lognormal_vol(f) * 100
@@ -116,7 +114,7 @@ def update_smile(f_pct, t, atm_bps, beta, rho, vov):
 
     # ── top: lognormal smile ──
     fig.add_trace(go.Scatter(
-        x=bps, y=ln_vols,
+        x=log_m, y=ln_vols,
         mode="lines", name="σ_B (LN vol)",
         line=dict(color="#1f77b4", width=2.5),
     ), row=1, col=1)
@@ -126,7 +124,7 @@ def update_smile(f_pct, t, atm_bps, beta, rho, vov):
 
     # ── bottom: normal smile ──
     fig.add_trace(go.Scatter(
-        x=bps, y=n_vols,
+        x=log_m, y=n_vols,
         mode="lines", name="σ_N (normal vol)",
         line=dict(color="#d62728", width=2.5),
     ), row=2, col=1)
@@ -143,11 +141,11 @@ def update_smile(f_pct, t, atm_bps, beta, rho, vov):
                  f"α={alpha:.4f}  ρ={rho:.2f}  ν={vov:.2f}",
             font=dict(size=13),
         ),
-        xaxis2=dict(title="Strike offset from ATM (bps)"),
+        xaxis2=dict(title="log(K / F)"),
         yaxis=dict(title="LN vol (%)"),
         yaxis2=dict(title="Normal vol (bps)"),
         legend=dict(orientation="h", y=1.08),
-        margin=dict(l=60, r=40, t=80, b=50),
+        margin=dict(l=60, r=110, t=80, b=50),
         showlegend=True,
         hovermode="x unified",
     )

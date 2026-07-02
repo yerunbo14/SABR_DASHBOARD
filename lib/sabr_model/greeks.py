@@ -25,7 +25,7 @@ def dsigma_df(k, f, t, alpha, beta, rho, volvol, h_ratio=1e-4):
     """∂σ_B/∂f holding α fixed — used in Hagan eq. 3.9 delta."""
     return central_diff(
         lambda f_: sabr_lognormal_vol(k, f_, t, alpha, beta, rho, volvol),
-        f, h_ratio,
+        f, h_ratio
     )
 
 
@@ -33,7 +33,7 @@ def dsigma_dalpha(k, f, t, alpha, beta, rho, volvol, h_ratio=1e-4):
     """∂σ_B/∂α."""
     return central_diff(
         lambda a: sabr_lognormal_vol(k, f, t, a, beta, rho, volvol),
-        alpha, h_ratio,
+        alpha, h_ratio
     )
 
 
@@ -51,7 +51,7 @@ def dsigma_dvolvol(k, f, t, alpha, beta, rho, volvol, h_ratio=1e-4):
     """∂σ_B/∂ν."""
     return central_diff(
         lambda v: sabr_lognormal_vol(k, f, t, alpha, beta, rho, v),
-        volvol, h_ratio,
+        volvol, h_ratio
     )
 
 
